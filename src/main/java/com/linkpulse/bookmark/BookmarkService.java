@@ -38,7 +38,7 @@ public class BookmarkService {
     }
 
     @Transactional(readOnly = true)
-    public List<BookmarkResponse> getBookmarkById(Long userId) {
+    public List<BookmarkResponse> getBookmarks(Long userId) {
         log.debug("Fetching bookmarks for userId: {}", userId);
         return bookmarkRepository.findAllByUserIdOrderByCreatedAtDesc(userId)
                 .stream()
@@ -47,7 +47,7 @@ public class BookmarkService {
     }
 
     @Transactional(readOnly = true)
-    public BookmarkResponse getBookmarkById(Long bookmarkId, Long userId) {
+    public BookmarkResponse getBookmarks(Long bookmarkId, Long userId) {
         log.debug("Fetching bookmarks for userId: {} and bookmarkId: {}", userId, bookmarkId);
         var bookmark = bookmarkRepository.findByIdAndUserId(bookmarkId, userId)
                 .orElseThrow(() -> new BookmarkNotFoundException(bookmarkId));

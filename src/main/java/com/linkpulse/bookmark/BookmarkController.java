@@ -60,7 +60,7 @@ public class BookmarkController {
     })
     public ResponseEntity<List<BookmarkResponse>> getBookmark(@AuthenticationPrincipal AuthUser authUser) {
         log.info("GET /bookmarks for user, {}", authUser.getId());
-        var response = bookmarkService.getBookmarkById(authUser.getId());
+        var response = bookmarkService.getBookmarks(authUser.getId());
         return ResponseEntity.ok(response);
     }
 
@@ -78,8 +78,8 @@ public class BookmarkController {
             @PathVariable long id,
             @AuthenticationPrincipal AuthUser authUser
     ){
-        log.info("GET /bookmarks/{id}, userId: {}", authUser.getId());
-        var response = bookmarkService.getBookmarkById(id, authUser.getId());
+        log.info("GET /bookmarks/{}, userId: {}", id, authUser.getId());
+        var response = bookmarkService.getBookmarks(id, authUser.getId());
         return ResponseEntity.ok(response);
     }
 
@@ -100,8 +100,8 @@ public class BookmarkController {
             @AuthenticationPrincipal AuthUser authUser,
             @Valid @RequestBody UpdateBookmarkRequest request
     ) {
-        log.info("PUT /bookmarks/{id}, userId: {}", authUser.getId());
+        log.info("PUT /bookmarks/{}, userId: {}", id, authUser.getId());
         var response = bookmarkService.updateBookmarkById(id, authUser.getId(), request);
-        return ResponseEntity.status(HttpStatus.ACCEPTED).body(response);
+        return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 }
