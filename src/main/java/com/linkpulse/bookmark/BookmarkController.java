@@ -60,7 +60,7 @@ public class BookmarkController {
     })
     public ResponseEntity<List<BookmarkResponse>> getBookmark(@AuthenticationPrincipal AuthUser authUser) {
         log.info("GET /bookmarks for user, {}", authUser.getId());
-        var response = bookmarkService.getBookmark(authUser.getId());
+        var response = bookmarkService.getBookmarks(authUser.getId());
         return ResponseEntity.ok(response);
     }
 

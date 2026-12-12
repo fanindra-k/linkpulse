@@ -6,7 +6,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import org.hibernate.validator.constraints.URL;
 
-@Schema(description = "Fields to partially update on a bookmark")
+@Schema(description = "Fields to update a bookmark")
 public record UpdateBookmarkRequest(
         @NotBlank(message = "URL is required")
         @URL(message = "Must be a valid URL")
