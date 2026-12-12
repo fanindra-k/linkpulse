@@ -7,6 +7,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Instant;
 import java.util.List;
 
 
@@ -38,7 +39,7 @@ public class BookmarkService {
     }
 
     @Transactional(readOnly = true)
-    public List<BookmarkResponse> getBookmarks(Long userId) {
+    public List<BookmarkResponse> getBookmark(Long userId) {
         log.debug("Fetching bookmarks for userId: {}", userId);
         return bookmarkRepository.findAllByUserIdOrderByCreatedAtDesc(userId)
                 .stream()
@@ -47,7 +48,7 @@ public class BookmarkService {
     }
 
     @Transactional(readOnly = true)
-    public BookmarkResponse getBookmarks(Long bookmarkId, Long userId) {
+    public BookmarkResponse getBookmark(Long bookmarkId, Long userId) {
         log.debug("Fetching bookmarks for userId: {} and bookmarkId: {}", userId, bookmarkId);
         var bookmark = bookmarkRepository.findByIdAndUserId(bookmarkId, userId)
                 .orElseThrow(() -> new BookmarkNotFoundException(bookmarkId));
@@ -63,6 +64,7 @@ public class BookmarkService {
         bookmark.setTitle(request.title());
         bookmark.setDescription(request.description());
         bookmark.setUrl(request.url());
-        return BookmarkResponse.from(bookmark);
+        var updated = bookmarkRepository.saveAndFlush(bookmark);
+        return BookmarkResponse.from(updated);
     }
 }

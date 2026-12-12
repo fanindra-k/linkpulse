@@ -60,7 +60,7 @@ public class BookmarkController {
     })
     public ResponseEntity<List<BookmarkResponse>> getBookmark(@AuthenticationPrincipal AuthUser authUser) {
         log.info("GET /bookmarks for user, {}", authUser.getId());
-        var response = bookmarkService.getBookmarks(authUser.getId());
+        var response = bookmarkService.getBookmark(authUser.getId());
         return ResponseEntity.ok(response);
     }
 
@@ -79,7 +79,7 @@ public class BookmarkController {
             @AuthenticationPrincipal AuthUser authUser
     ){
         log.info("GET /bookmarks/{}, userId: {}", id, authUser.getId());
-        var response = bookmarkService.getBookmarks(id, authUser.getId());
+        var response = bookmarkService.getBookmark(id, authUser.getId());
         return ResponseEntity.ok(response);
     }
 
@@ -89,9 +89,10 @@ public class BookmarkController {
             description = "Updates a specific bookmark owned by the authenticated user."
     )
     @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Bookmark retrieved"),
+            @ApiResponse(responseCode = "200", description = "Bookmark updated"),
             @ApiResponse(responseCode = "401", description = "Missing or invalid bearer token"),
-            @ApiResponse(responseCode = "404", description = "Bookmark not found")
+            @ApiResponse(responseCode = "404", description = "Bookmark not found"),
+            @ApiResponse(responseCode = "400", description = "Request validation failed")
     })
 
     @PutMapping("/{id}")
