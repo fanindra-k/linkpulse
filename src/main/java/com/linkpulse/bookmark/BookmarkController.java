@@ -60,49 +60,7 @@ public class BookmarkController {
     })
     public ResponseEntity<List<BookmarkResponse>> getBookmark(@AuthenticationPrincipal AuthUser authUser) {
         log.info("GET /bookmarks for user, {}", authUser.getId());
-        var response = bookmarkService.getBookmarks(authUser.getId());
+        var response = bookmarkService.getBookmark(authUser.getId());
         return ResponseEntity.ok(response);
-    }
-
-    @GetMapping("/{id}")
-    @Operation(
-            summary = "Get a bookmark by ID",
-            description = "Returns a specific bookmark owned by the authenticated user."
-    )
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Bookmark retrieved"),
-            @ApiResponse(responseCode = "401", description = "Missing or invalid bearer token"),
-            @ApiResponse(responseCode = "404", description = "Bookmark not found")
-    })
-    public ResponseEntity<BookmarkResponse> getBookmarkById(
-            @PathVariable long id,
-            @AuthenticationPrincipal AuthUser authUser
-    ){
-        log.info("GET /bookmarks/{}, userId: {}", id, authUser.getId());
-        var response = bookmarkService.getBookmark(id, authUser.getId());
-        return ResponseEntity.ok(response);
-    }
-
-
-    @Operation(
-            summary = "Update a Bookmark by Id",
-            description = "Updates a specific bookmark owned by the authenticated user."
-    )
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Bookmark updated"),
-            @ApiResponse(responseCode = "401", description = "Missing or invalid bearer token"),
-            @ApiResponse(responseCode = "404", description = "Bookmark not found"),
-            @ApiResponse(responseCode = "400", description = "Request validation failed")
-    })
-
-    @PutMapping("/{id}")
-    public ResponseEntity<BookmarkResponse> updateBookmark(
-            @PathVariable long id,
-            @AuthenticationPrincipal AuthUser authUser,
-            @Valid @RequestBody UpdateBookmarkRequest request
-    ) {
-        log.info("PUT /bookmarks/{}, userId: {}", id, authUser.getId());
-        var response = bookmarkService.updateBookmarkById(id, authUser.getId(), request);
-        return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 }
