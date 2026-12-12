@@ -1,12 +1,11 @@
 package com.linkpulse.bookmark;
 
+import com.linkpulse.exception.BookmarkNotFoundException;
 import com.linkpulse.user.UserRepository;
-import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
-import org.springdoc.api.OpenApiResourceNotFoundException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
-import java.time.Instant;
 import java.util.List;
 
 
@@ -37,11 +36,33 @@ public class BookmarkService {
         return BookmarkResponse.from(savedBookmark);
     }
 
-    public List<BookmarkResponse> getBookmark(Long userId) {
+    @Transactional(readOnly = true)
+    public List<BookmarkResponse> getBookmarks(Long userId) {
         log.debug("Fetching bookmarks for userId: {}", userId);
         return bookmarkRepository.findAllByUserIdOrderByCreatedAtDesc(userId)
                 .stream()
                 .map(BookmarkResponse::from)
                 .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public BookmarkResponse getBookmark(Long bookmarkId, Long userId) {
+        log.debug("Fetching bookmarks for userId: {} and bookmarkId: {}", userId, bookmarkId);
+        var bookmark = bookmarkRepository.findByIdAndUserId(bookmarkId, userId)
+                .orElseThrow(() -> new BookmarkNotFoundException(bookmarkId));
+        return BookmarkResponse.from(bookmark);
+    }
+
+    @Transactional
+    public BookmarkResponse updateBookmarkById(long id, Long userId, UpdateBookmarkRequest request) {
+        log.debug("Updating bookmark for userId: {} and bookmarkId: {}", userId, id);
+        var bookmark = bookmarkRepository.findByIdAndUserId(id, userId)
+                .orElseThrow(() -> new BookmarkNotFoundException(id));
+        // Update the bookmark fields
+        bookmark.setTitle(request.title());
+        bookmark.setDescription(request.description());
+        bookmark.setUrl(request.url());
+        var updated = bookmarkRepository.saveAndFlush(bookmark);
+        return BookmarkResponse.from(updated);
     }
 }

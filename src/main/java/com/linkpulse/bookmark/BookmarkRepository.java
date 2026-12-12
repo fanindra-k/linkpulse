@@ -11,4 +11,6 @@ public interface BookmarkRepository extends JpaRepository<Bookmark, Long> {
 
     // Return List<Bookmark> directly, ordered by newest first:
     List<Bookmark> findAllByUserIdOrderByCreatedAtDesc(Long userId);
+
+    Optional<Bookmark> findByIdAndUserId(Long id, Long userId);
 }
